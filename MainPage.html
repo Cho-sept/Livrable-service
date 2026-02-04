@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Catalogue – Support Qualité</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background-color: #1f2933;
+      color: white;
+      padding: 32px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 32px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: #1f2933;
+    }
+
+    .search-box::placeholder {
+      color: #94a3b8;
+    }
+
+    .catalogue {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      padding: 0 32px 32px;
+    }
+
+    .card-container {
+      perspective: 1000px;
+      height: 340px;
+      cursor: pointer;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .card-container.hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card-container.flipped .card {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: white;
+      padding: 22px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-front {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      justify-content: center;
+    }
+
+    .card h2 {
+      color: #0f172a;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-back h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .card h3 {
+      margin: 12px 0 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+    }
+
+    .card-front h3 {
+      margin-top: 0;
+    }
+
+    .card p {
+      margin-top: 4px;
+      line-height: 1.4;
+      font-size: 14px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .card li {
+      margin-bottom: 3px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .card-back-content {
+      overflow-y: auto;
+      max-height: 100%;
+    }
+
+    .card-back-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .card-back-content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 3px;
+    }
+
+    .card-back-content::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    .card-back-content::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #64748b;
+      font-size: 18px;
+      display: none;
+    }
+
+    .no-results.show {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Catalogue de services – Support Qualité</h1>
+  <p>Industrie horlogère · Pôle d'expertise qualité</p>
+</header>
+
+<div class="search-container">
+  <input 
+    type="text" 
+    class="search-box" 
+    id="searchInput" 
+    placeholder="🔍 Rechercher un service, un besoin ou un livrable..."
+  >
+</div>
+
+<main class="catalogue">
+
+  <div class="no-results" id="noResults">
+    Aucun service ne correspond à votre recherche.
+  </div>
+
+  <div class="card-container" data-keywords="pilotage structuration qualité surveillance process contrôle rituels optimisation plans">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Pilotage & Structuration de la Qualité</h2>
+          <h3>Besoins clients</h3>
+          <p>Structurer, harmoniser et sécuriser les pratiques qualité.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Pilotage & Structuration de la Qualité</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Mise en place de plans de surveillance produits & process</li>
+            <li>Standardisation des pratiques qualité</li>
+            <li>Optimisation des processus qualité existants</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Plans de surveillance opérationnels</li>
+            <li>Règles de contrôle formalisées</li>
+            <li>Description des rituels qualité</li>
+            <li>Synthèse d'optimisation des processus qualité</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="maîtrise contrôle msp statistique procédés stabilité dérive cartes">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Maîtrise du Contrôle & MSP</h2>
+          <h3>Besoins clients</h3>
+          <p>Stabiliser les process et anticiper les dérives qualité.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Maîtrise du Contrôle & MSP</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Déploiement de la MSP (Maîtrise Statistique des Procédés)</li>
+            <li>Structuration de la maîtrise du contrôle</li>
+            <li>Analyse de stabilité et de dérives process</li>
+            <li>Support terrain à l'interprétation des données</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Cartes de contrôle adaptées au contexte horloger</li>
+            <li>Règles d'interprétation et de réaction</li>
+            <li>Analyses de stabilité process</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="expertise statistique capabilité cp cpk pp ppk performance analyse">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Expertise Statistique & Capabilité</h2>
+          <h3>Besoins clients</h3>
+          <p>Objectiver la performance process et appuyer les décisions techniques.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Expertise Statistique & Capabilité</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Calculs de capabilité (Cp, Cpk, Pp, Ppk)</li>
+            <li>Analyses statistiques avancées</li>
+            <li>Support expert ponctuel ou récurrent</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Rapports de capabilité interprétés</li>
+            <li>Conclusions orientées décision</li>
+            <li>Recommandations d'actions concrètes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="analyse risques amdec produits process défauts priorisation">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Analyse de Risques Produits & Process</h2>
+          <h3>Besoins clients</h3>
+          <p>Anticiper les défauts et prioriser les actions qualité.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Analyse de Risques Produits & Process</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Analyses de risques produits et process</li>
+            <li>Animation et accompagnement AMDEC</li>
+            <li>Mise à jour des analyses existantes</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Analyses de risques formalisées</li>
+            <li>Hiérarchisation des risques</li>
+            <li>Plans d'actions associés</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="outils qualité résolution problèmes qrqc 8d pdca coaching">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Outils Qualité & Résolution de Problèmes</h2>
+          <h3>Besoins clients</h3>
+          <p>Résoudre durablement les problèmes qualité terrain.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Outils Qualité & Résolution de Problèmes</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Déploiement et accompagnement des QRQC (numérique)</li>
+            <li>Résolution de problèmes (8D - PDCA - DMAIC lite)</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Dossiers de résolution de problèmes</li>
+            <li>Suivi d'efficacité des actions</li>
+            <li>Capitalisation</li>
+            <li>Actions d'accompagnement au changement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="sensibilisation formation accompagnement changement adhésion déploiement">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Sensibilisation Qualité & Accompagnement au Changement</h2>
+          <h3>Besoins clients</h3>
+          <p>Faire adhérer aux démarches qualité sans formation lourde.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Sensibilisation Qualité & Accompagnement au Changement</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Sensibilisation courte à la qualité (30 minutes par module)</li>
+            <li>Sensibilisation MSP & statistiques (basique à avancée - 30 minutes par module)</li>
+            <li>Accompagnement au changement</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Supports courts et ciblés</li>
+            <li>Sensibilisation des collaborateurs</li>
+            <li>Actions d'accompagnement au changement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="standards compétences harmonisation pratiques référentiel matrices">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Standards & Compétences Qualité</h2>
+          <h3>Besoins clients</h3>
+          <p>Harmoniser les pratiques et rendre les collaborateurs acteurs.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Standards & Compétences Qualité</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Définition et formalisation des standards qualité</li>
+            <li>Identification des compétences qualité requises</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Standards qualité documentés</li>
+            <li>Référentiels qualité (Par poste ou générique)</li>
+            <li>Matrices de compétences qualité et plan de formation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" data-keywords="audits maturité évaluation progrès rapports actions terrain">
+    <div class="card">
+      <div class="card-front">
+        <div class="card-front-content">
+          <h2>Evaluation de la Qualité & Maturité</h2>
+          <h3>Besoins clients</h3>
+          <p>Évaluer la maturité qualité et identifier les axes de progrès.</p>
+        </div>
+      </div>
+      <div class="card-back">
+        <h2>Evaluation de la Qualité & Maturité</h2>
+        <div class="card-back-content">
+          <h3>Services</h3>
+          <ul>
+            <li>Evaluation de la qualité (Equivalent à un audit)</li>
+            <li>Evaluation de maturité qualité (Equivalent à un audit)</li>
+          </ul>
+          <h3>Livrables</h3>
+          <ul>
+            <li>Rapports d'evaluation factuels</li>
+            <li>Évaluations de la maturité</li>
+            <li>Plans d'actions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const cardContainers = document.querySelectorAll('.card-container');
+  const noResults = document.getElementById('noResults');
+
+  // Gestion du clic pour retourner les cartes
+  cardContainers.forEach(container => {
+    container.addEventListener('click', () => container.classList.toggle('flipped'));
+  });
+
+  // Gestion de la recherche
+  searchInput.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cardContainers.forEach(container => {
+      const keywords = container.dataset.keywords;
+      const textContent = container.textContent.toLowerCase();
+      const searchContent = `${keywords} ${textContent}`;
+
+      if (searchContent.includes(searchTerm)) {
+        container.classList.remove('hidden');
+        visibleCount++;
+      } else {
+        container.classList.add('hidden');
+      }
+    });
+
+    noResults.classList.toggle('show', visibleCount === 0 && searchTerm !== '');
+  });
+</script>
+
+</body>
+</html>
